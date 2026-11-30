@@ -3,9 +3,8 @@ const SITE_URL = "https://tech-videos.pages.dev"; // change to your real domain
 // ---------- Helpers ----------
 
 async function postToTelegram(env, video) {
-  // Only title + website link, as requested
-  const caption = `${video.title}\n\n${SITE_URL}/video/${video.video_id}`;
-
+  // Title as caption, website link behind a "Watch Video" button
+  const caption = video.title;
   const photoUrl = `https://i.ytimg.com/vi/${video.video_id}/hqdefault.jpg`;
 
   const url = `https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendPhoto`;
@@ -16,6 +15,11 @@ async function postToTelegram(env, video) {
       chat_id: env.TG_CHANNEL_ID,
       photo: photoUrl,
       caption,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: "▶️ Watch Video", url: `${SITE_URL}/video/${video.video_id}` }],
+        ],
+      },
     }),
   });
 }
